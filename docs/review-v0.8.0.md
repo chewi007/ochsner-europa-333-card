@@ -1,0 +1,5 @@
+# Focused review of v0.7.0
+
+The card is a single JavaScript file with a custom element and editor. The existing DOM reconciliation and history requests were retained to avoid regressions. WriteInfo checks opt-in, Number entity, units, finite numeric bounds and step; editValue rechecks the configuration and starting value before the service call and polls a read sensor afterwards. These are frontend safeguards only.
+
+Open risks: model/firmware-specific Modbus scaling and limits are not independently verified; the example fan scale must be checked on the actual device. Recorder queries still run for configured hidden modules; history may be incomplete. The large single-file implementation and index-based DOM reconciliation merit later maintainability review. Mock tests do not establish accessibility, full translation coverage, actual HA API compatibility or resistance to every malicious configuration. No comprehensive penetration test was performed. No functional refactor in this release. Real HACS validation must run in GitHub; local tests alone cannot certify inclusion.
