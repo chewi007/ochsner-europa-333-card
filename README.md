@@ -11,6 +11,22 @@ Read-only by default. Optional control requires a verified Home Assistant Number
 - German/English interface, configurable entity mappings and advisory configuration checks.
 - Explicit confirmation and readback for optional setpoint changes.
 
+## Screenshots
+
+Real Home Assistant dashboard with German labels. The readings are examples from a live installation.
+
+### Dashboard overview
+
+![Heat pump overview, hot water setpoint and electrical energy](docs/images/dashboard-overview.webp)
+
+### Energy and operating analytics
+
+![Temperature history, energy consumption and observed runtime](docs/images/energy-analytics.webp)
+
+### Power history
+
+![24-hour electrical power history](docs/images/power-history.webp)
+
 ## Install
 
 ### Manual

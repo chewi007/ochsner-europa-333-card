@@ -1,1 +1,1 @@
-Add approved, sanitized screenshots of the current card in German and English here. Link them in the root README before public submission. No historical household screenshots are included without review.
+Current German dashboard screenshots from a live installation. English screenshots can be added later. See the root README for the gallery.
