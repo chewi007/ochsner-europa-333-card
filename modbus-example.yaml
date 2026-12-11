@@ -1,0 +1,108 @@
+# Example based on the user's existing Europa 333 configuration.
+# Merge into existing configuration; do not duplicate top-level keys.
+# Check the serial device, slave, register types/scales, model and firmware.
+# Only 2200 is illustrated for writing. The example limits are provisional,
+# not verified manufacturer or hygiene limits. Remove the template block
+# if you have not verified the hardware write path and suitable limits.
+modbus:
+  - name: modbus_hub
+    type: serial
+    port: /dev/ttyUSB1
+    baudrate: 9600
+    bytesize: 8
+    method: rtu
+    parity: E
+    stopbits: 1
+    delay: 0
+    message_wait_milliseconds: 30
+    timeout: 5
+    sensors:
+      - name: BWWP_Temperatur_Anzeige
+        unique_id: BWWP_Temperatur_Anzeige
+        slave: 1
+        address: 2000
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+      - name: BWWP_Temperatur_Mitte
+        unique_id: BWWP_Temperatur_Mitte
+        slave: 1
+        address: 2001
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+      - name: BWWP_Temperatur_Oben
+        unique_id: BWWP_Temperatur_Oben
+        slave: 1
+        address: 2002
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+      - name: BWWP_Temperatur_Verdampfer
+        unique_id: BWWP_Temperatur_Verdampfer
+        slave: 1
+        address: 2003
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+      - name: BWWP_Ventilatordrehzahl
+        unique_id: BWWP_Ventilatordrehzahl
+        slave: 1
+        address: 2005
+        input_type: input
+        unit_of_measurement: "rpm"
+        scale: 0.1
+        precision: 1
+      - name: BWWP_Warmwassersollwert_Aktuell
+        unique_id: BWWP_Warmwassersollwert_Aktuell
+        slave: 1
+        address: 2013
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+      - name: WP_Sollwert_Temperatur
+        unique_id: WP_Sollwert_Temperatur
+        slave: 1
+        address: 2200
+        input_type: input
+        unit_of_measurement: "°C"
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+
+# OPTIONAL, only after hardware write path and limits are verified.
+# The range below is the user's provisional test range, not a safety guarantee.
+# template:
+#   - number:
+#       - name: "BWWP Solltemperatur"
+#         unique_id: bwwp_solltemperatur_write
+#         device_class: temperature
+#         unit_of_measurement: "°C"
+#         min: 52
+#         max: 55
+#         step: 0.5
+#         optimistic: false
+#         availability: "{{ is_number(states('sensor.wp_sollwert_temperatur')) }}"
+#         state: "{{ states('sensor.wp_sollwert_temperatur') | float(none) }}"
+#         set_value:
+#           - condition: template
+#             value_template: "{{ 52 <= (value | float(-1)) <= 55 }}"
+#           - action: modbus.write_register
+#             data:
+#               hub: modbus_hub
+#               slave: 1
+#               address: 2200
+#               value: "{{ (value | float * 10) | round(0) | int }}"
+#           - action: homeassistant.update_entity
+#             target:
+#               entity_id: sensor.wp_sollwert_temperatur

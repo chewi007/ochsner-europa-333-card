@@ -1,0 +1,41 @@
+type: custom:europa-333-control
+title: OCHSNER Europa 333
+# Optional: language: en (or de); default follows HA locale
+temperature_top: sensor.bwwp_temperatur_oben
+temperature_middle: sensor.bwwp_temperatur_mitte
+temperature_display: sensor.bwwp_temperatur_anzeige
+evaporator: sensor.bwwp_temperatur_verdampfer
+target: sensor.wp_sollwert_temperatur
+target_active: sensor.bwwp_warmwassersollwert_aktuell
+operation: binary_sensor.bwwp
+fan_speed: sensor.bwwp_ventilatordrehzahl
+sg_ready: sensor.s10x_sg_ready
+show_history: true
+enable_control: false
+# Optional external temperature sensors:
+# cold_water_temperature: sensor.your_water_meter_temperature
+# air_in: sensor.your_inlet_temperature
+# air_out: sensor.your_outlet_temperature
+# For writing: configure a verified number entity and actual manufacturer
+# Number limits must be verified; optional write_limits.target.min / max narrow them.
+# target_write: number.your_verified_target
+# Optional: select actual entity IDs in editor (do not use placeholders as-is)
+# power: sensor.your_power
+# energy_total: sensor.your_energy
+# energy_price: 0.30
+
+sections:
+  - id: plant
+    wide: true
+  - id: water
+    wide: false
+  - id: energy
+    wide: false
+  - id: runtime
+    wide: true
+  - id: temperature_history
+    wide: true
+  - id: consumption
+    wide: true
+  - id: power_history
+    wide: true
