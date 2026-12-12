@@ -1,0 +1,24 @@
+name: Regression tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: node --check europa-333-control.js && node test.cjs
+      - run: |
+          python test-browser.py
+          python test-control.py
+          python test-entity-links.py
+          python test-community.py
+          python test-energy-chart.py

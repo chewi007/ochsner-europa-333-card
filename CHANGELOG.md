@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 — Public Beta
+
+- Date labels and keyboard/touch-selectable consumption bars.
+- Sort and deduplicate Recorder intervals; reject invalid timestamps, preserve signed corrections.
+- Temperature displays use at most one decimal place.
+- Updated README, screenshots and repository-specific HACS instructions.
+
 ## 0.8.0 (pre-release)
 - Repository documentation, security policy, issue templates, CI and release checklist.
 - Portable Chromium test discovery; no functional changes to card logic apart from version label.
